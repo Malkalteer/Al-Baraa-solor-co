@@ -1,0 +1,30 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { -webkit-tap-highlight-color: transparent; }
+  body { font-family: 'Cairo', sans-serif; }
+  input, select, textarea, button { font: inherit; }
+}
+
+@layer components {
+  .container-x { @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-xl font-bold transition-all disabled:opacity-50 disabled:cursor-not-allowed; }
+  .btn-primary { @apply btn bg-primary-600 hover:bg-primary-700 text-white px-6 py-3 shadow-lg shadow-primary-500/25 active:scale-[0.98]; }
+  .btn-outline { @apply btn border border-gray-300 dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-700 dark:text-gray-200 px-5 py-2.5; }
+  .btn-wa { @apply btn bg-[#25D366] hover:bg-[#1ebe5b] text-white px-6 py-3 shadow-lg shadow-green-500/25 active:scale-[0.98]; }
+  .btn-sm { @apply px-3 py-1.5 text-sm rounded-lg; }
+  .input { @apply w-full rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white px-4 py-3 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent transition placeholder:text-gray-400; }
+  .label { @apply block text-sm font-bold text-gray-700 dark:text-gray-300 mb-1.5; }
+  .card { @apply bg-white dark:bg-dark-card rounded-2xl border border-gray-100 dark:border-gray-800 shadow-sm; }
+  .section-kicker { @apply text-primary-600 dark:text-primary-400 font-bold tracking-wider text-sm; }
+  .section-title { @apply text-3xl md:text-4xl font-extrabold text-gray-900 dark:text-white mt-2 mb-4; }
+}
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee { animation: none !important; }
+}
