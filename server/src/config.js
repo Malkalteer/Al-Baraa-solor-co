@@ -34,6 +34,7 @@ export const config = {
     apiKey: process.env.GEMINI_API_KEY || '',
     model: process.env.GEMINI_MODEL || 'gemini-2.5-flash',
   },
-  uploadsDir: path.resolve(__dirname, '../uploads'),
+  // الصور المرفوعة: مجلد خاص على السيرفر (مثل /var/lib/albaraa/uploads) أو server/uploads افتراضياً
+  uploadsDir: path.resolve(process.env.UPLOADS_DIR || path.join(__dirname, '../uploads')),
   clientDist: path.resolve(__dirname, '../../client/dist'),
 };

@@ -76,13 +76,8 @@ git clone <repo-url> /var/www/albaraa && cd /var/www/albaraa
 npm run install:all
 npm run build
 
-# 3) الإعدادات
-cp server/.env.example server/.env
-nano server/.env
-#   - MONGO_URI      : رابط قاعدة البيانات
-#   - JWT_SECRET     : مفتاح عشوائي طويل (الأمر لتوليده مكتوب داخل الملف)
-#   - ADMIN_EMAIL / ADMIN_PASSWORD : حساب المدير الأول
-#   - GEMINI_API_KEY : اختياري، لتفعيل المستشار الذكي
+# 3) إعداد قاعدة بيانات البراء وملف الإعدادات (تلقائياً)
+bash deploy/setup-env.sh
 
 # 4) التشغيل الدائم بـ PM2
 sudo npm i -g pm2
@@ -98,6 +93,46 @@ sudo certbot --nginx -d your-domain.com -d www.your-domain.com
 
 يخدم Express الواجهة المبنية والـ API معاً على المنفذ 5000، وNginx يمرّر الطلبات إليه.
 
+### أين تُخزَّن بيانات البراء؟
+كل البيانات تبقى على سيرفرك، منفصلة عن أي مشروع آخر:
+
+| البيانات | المكان |
+|---|---|
+| الطلبات، الزبائن، المحتوى، الإعدادات، المستخدمون | قاعدة MongoDB اسمها `albaraa` |
+| الصور المرفوعة | `/var/lib/albaraa/uploads` |
+| النسخ الاحتياطية | `/var/lib/albaraa/backups` |
+| كلمات المرور والمفاتيح | `server/.env` (صلاحية 600، لا يُرفع إلى GitHub) |
+
+السكربت `deploy/setup-env.sh` يجهّز كل ذلك بخطوة واحدة:
+1. ينشئ قاعدة `albaraa` ومستخدم MongoDB خاصاً بها اسمه `albaraa_app`، بكلمة مرور عشوائية قوية. صلاحيته على قاعدة البراء **فقط**، ولا يرى أي قاعدة أخرى على السيرفر.
+2. ينشئ المجلد `/var/lib/albaraa` للصور والنسخ الاحتياطية، خارج مجلد الكود حتى لا يتأثر بالتحديثات.
+3. يولّد `JWT_SECRET` عشوائياً، ويسألك عن بريد وكلمة مرور مدير لوحة التحكم، ثم يكتب `server/.env`.
+4. ينبّهك إذا كان MongoDB مكشوفاً للإنترنت أو يعمل بدون كلمة مرور.
+
+يمكن إعادة تشغيله بأمان في أي وقت: يجدد كلمة مرور مستخدم القاعدة دون حذف أي بيانات.
+
+### تفعيل المصادقة في MongoDB (مستحسن بشدة)
+إذا نبّهك السكربت أن MongoDB يعمل بدون مصادقة، فعّلها مرة واحدة:
+```bash
+# 1) أنشئ مدير MongoDB عام: افتح mongosh ثم اكتب السطرين التاليين (سيطلب كلمة مرور، احفظها جيداً)
+mongosh
+#   use admin
+#   db.createUser({ user: "admin", pwd: passwordPrompt(), roles: ["root"] })
+#   exit
+
+# 2) عدّل ملف الإعدادات
+sudo nano /etc/mongod.conf
+#   net:
+#     bindIp: 127.0.0.1          # لا تجعله 0.0.0.0
+#   security:
+#     authorization: enabled
+
+# 3) أعد التشغيل
+sudo systemctl restart mongod
+pm2 restart albaraa
+```
+مستخدم البراء `albaraa_app` المنشأ مسبقاً يستمر بالعمل بدون أي تعديل. إذا شغّلت `setup-env.sh` لاحقاً فسيطلب منك اسم مستخدم مدير MongoDB وكلمة مروره.
+
 ### التحديث لاحقاً
 ```bash
 cd /var/www/albaraa && git pull
@@ -106,11 +141,17 @@ pm2 restart albaraa
 ```
 
 ### النسخ الاحتياطي
-السكربت `deploy/backup.sh` ينسخ قاعدة البيانات والصور المرفوعة يومياً، ويحتفظ بآخر 14 نسخة:
+السكربت `deploy/backup.sh` ينسخ قاعدة `albaraa` والصور المرفوعة إلى `/var/lib/albaraa/backups`، ويحتفظ بآخر 14 نسخة. يقرأ إعداداته من `server/.env`:
 ```bash
 crontab -e
-30 3 * * * /var/www/albaraa/deploy/backup.sh >> /var/log/albaraa-backup.log 2>&1
+30 3 * * * /var/www/albaraa/deploy/backup.sh >> /var/lib/albaraa/backups/backup.log 2>&1
 ```
+للاستعادة عند الحاجة:
+```bash
+mongorestore --uri="<MONGO_URI من server/.env>" --gzip --archive=/var/lib/albaraa/backups/db-XXXX.gz --drop
+tar -xzf /var/lib/albaraa/backups/uploads-XXXX.tar.gz -C /var/lib/albaraa
+```
+> يُفضّل نسخ مجلد `backups` دورياً إلى مكان خارج السيرفر (جهازك أو تخزين سحابي)، حتى لا تضيع البيانات إذا تعطّل السيرفر نفسه.
 
 ### نسيت كلمة مرور المدير؟
 ```bash
@@ -121,7 +162,7 @@ cd /var/www/albaraa && npm run create-admin -- admin@example.com "NewPassword123
 
 ## ملاحظات
 - **رقم الواتساب** يُغيَّر من: لوحة التحكم ← إعدادات الموقع ← الشركة والتواصل. يُقبل بأي صيغة (`0944...` أو `+963944...`) ويُحفظ تلقائياً بالصيغة الدولية.
-- الصور المرفوعة تُحفظ في `server/uploads/`. احرص على تضمينها في النسخ الاحتياطي.
+- الصور المرفوعة تُحفظ في المجلد المحدد بـ `UPLOADS_DIR`: `/var/lib/albaraa/uploads` عند استخدام سكربت الإعداد، أو `server/uploads/` إن لم يُحدَّد.
 - الأسعار في المحتوى التجريبي **تقديرية**. حدّثها من لوحة التحكم قبل إطلاق الموقع.
 - الحماية المضمّنة:
   - تشفير كلمات المرور (bcrypt)، وجلسات بكوكي `httpOnly`.

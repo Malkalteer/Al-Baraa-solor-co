@@ -73,7 +73,17 @@ if (fs.existsSync(config.clientDist)) {
 app.use(errorHandler);
 
 async function start() {
-  await mongoose.connect(config.mongoUri);
+  try {
+    await mongoose.connect(config.mongoUri, { serverSelectionTimeoutMS: 10000 });
+  } catch (err) {
+    const msg = String(err?.message || err);
+    if (/auth|Authentication/i.test(msg)) {
+      console.error('[db] MongoDB rejected the username/password in MONGO_URI (server/.env). Re-run deploy/setup-env.sh or fix the credentials.');
+    } else {
+      console.error(`[db] Cannot reach MongoDB at ${config.mongoUri.replace(/\/\/[^@/]*@/, '//***@')} - is mongod running? (sudo systemctl status mongod)`);
+    }
+    throw err;
+  }
   console.log('[db] connected');
   await ensureInitialData();
   app.listen(config.port, () => console.log(`[server] listening on http://localhost:${config.port}`));
