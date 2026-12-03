@@ -84,14 +84,26 @@ sudo npm i -g pm2
 pm2 start deploy/ecosystem.config.cjs
 pm2 save && pm2 startup     # تشغيل تلقائي بعد إعادة تشغيل السيرفر
 
-# 5) Nginx + HTTPS
-sudo cp deploy/nginx.conf /etc/nginx/sites-available/albaraa   # عدّل اسم الدومين داخله
-sudo ln -s /etc/nginx/sites-available/albaraa /etc/nginx/sites-enabled/
-sudo nginx -t && sudo systemctl reload nginx
-sudo certbot --nginx -d your-domain.com -d www.your-domain.com
+# 5) ربط دومين أو ساب دومين + HTTPS (Nginx + Let's Encrypt تلقائياً)
+bash deploy/setup-domain.sh albaraa.your-domain.com
 ```
 
-يخدم Express الواجهة المبنية والـ API معاً على المنفذ 5000، وNginx يمرّر الطلبات إليه.
+يعمل التطبيق على المنفذ **5055** (أو أول منفذ فارغ بعده) ومربوط على `127.0.0.1` فقط،
+فلا يتعارض مع المشاريع الأخرى على نفس السيرفر ولا يمكن الوصول إليه إلا عبر Nginx.
+لتغيير المنفذ: عدّل `PORT` في `server/.env` ثم أعد تشغيل `bash deploy/setup-domain.sh <الدومين>`.
+
+### استخدام ساب دومين من دومين موجود (مثل `albaraa.khfdesign.cloud`)
+1. في لوحة DNS الخاصة بالدومين الرئيسي أضف سجلاً:
+   | النوع | الاسم | القيمة | TTL |
+   |---|---|---|---|
+   | `A` | `albaraa` | IP السيرفر (يظهر بالأمر `curl -4 ifconfig.me`) | افتراضي |
+
+   إن كان الدومين على Cloudflare اجعل السحابة **رمادية (DNS only)** أثناء إصدار الشهادة.
+2. انتظر دقائق حتى ينتشر السجل (للتحقق: `getent hosts albaraa.your-domain.com`).
+3. على السيرفر: `bash deploy/setup-domain.sh albaraa.your-domain.com`
+
+السكربت يفحص DNS، ويُنشئ ملف Nginx خاصاً بالساب دومين فقط (لا يلمس إعدادات الموقع الرئيسي)،
+ويصدر شهادة HTTPS تتجدد تلقائياً، ويعيد تشغيل التطبيق.
 
 ### أين تُخزَّن بيانات البراء؟
 كل البيانات تبقى على سيرفرك، منفصلة عن أي مشروع آخر:

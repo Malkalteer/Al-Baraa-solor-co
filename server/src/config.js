@@ -19,7 +19,10 @@ if (!jwtSecret || jwtSecret === 'change-this-to-a-long-random-string') {
 export const config = {
   env,
   isProd,
-  port: Number(process.env.PORT) || 5000,
+  // منفذ خاص بالبراء حتى لا يتعارض مع مشاريع أخرى على نفس السيرفر
+  port: Number(process.env.PORT) || 5055,
+  // 127.0.0.1 = لا يمكن الوصول للتطبيق إلا عبر Nginx (أكثر أماناً)
+  host: process.env.HOST || '127.0.0.1',
   mongoUri: process.env.MONGO_URI || 'mongodb://127.0.0.1:27017/albaraa',
   jwtSecret,
   jwtExpiresIn: '7d',
