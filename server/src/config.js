@@ -1,8 +1,14 @@
-import 'dotenv/config';
+import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import dotenv from 'dotenv';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
+
+// نقرأ server/.env بمسار ثابت حتى يعمل مهما كان المجلد الذي شُغّل منه PM2
+export const envFile = path.resolve(__dirname, '../.env');
+const envExists = fs.existsSync(envFile);
+if (envExists) dotenv.config({ path: envFile });
 
 const env = process.env.NODE_ENV || 'development';
 const isProd = env === 'production';
@@ -10,7 +16,13 @@ const isProd = env === 'production';
 let jwtSecret = process.env.JWT_SECRET;
 if (!jwtSecret || jwtSecret === 'change-this-to-a-long-random-string') {
   if (isProd) {
-    throw new Error('JWT_SECRET must be set to a long random value in production (see server/.env.example)');
+    console.error(
+      envExists
+        ? `[config] JWT_SECRET is missing or still the example value in ${envFile}.`
+        : `[config] Settings file not found: ${envFile}`
+    );
+    console.error('[config] Fix: cd to the project folder and run:  bash deploy/setup-env.sh');
+    process.exit(1);
   }
   jwtSecret = 'dev-only-insecure-secret';
   console.warn('[config] JWT_SECRET is not set - using an insecure development secret');

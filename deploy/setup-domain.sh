@@ -82,7 +82,9 @@ echo "✔ Nginx جاهز"
 # ---------- 4) إعادة تشغيل التطبيق على المنفذ الجديد ----------
 say "4) إعادة تشغيل التطبيق"
 if command -v pm2 >/dev/null; then
-  if pm2 describe albaraa >/dev/null 2>&1; then pm2 restart albaraa --update-env >/dev/null; else pm2 start deploy/ecosystem.config.cjs >/dev/null; fi
+  # نعيد إنشاء العملية من ملف PM2 حتى تُطبَّق الإعدادات الصحيحة (المجلد، وضع fork)
+  pm2 delete albaraa >/dev/null 2>&1 || true
+  pm2 start deploy/ecosystem.config.cjs >/dev/null
   pm2 save >/dev/null
   for _ in $(seq 1 20); do curl -s "http://127.0.0.1:$PORT/api/health" | grep -q '"ok":true' && break; sleep 1; done
   if curl -s "http://127.0.0.1:$PORT/api/health" | grep -q '"db":true'; then echo "✔ التطبيق يعمل على المنفذ $PORT ومتصل بقاعدة البيانات"
