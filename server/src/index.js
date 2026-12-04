@@ -86,7 +86,17 @@ async function start() {
   }
   console.log('[db] connected');
   await ensureInitialData();
-  app.listen(config.port, () => console.log(`[server] listening on http://localhost:${config.port}`));
+  const server = app.listen(config.port, config.host, () =>
+    console.log(`[server] listening on http://${config.host}:${config.port}`)
+  );
+  server.on('error', (err) => {
+    if (err.code === 'EADDRINUSE') {
+      console.error(`[server] Port ${config.port} is already used by another app. Set a free PORT in server/.env (e.g. 5056) and restart.`);
+    } else {
+      console.error(err);
+    }
+    process.exit(1);
+  });
 }
 
 start().catch((err) => {

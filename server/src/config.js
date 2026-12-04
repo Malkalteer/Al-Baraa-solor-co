@@ -1,8 +1,14 @@
-import 'dotenv/config';
+import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import dotenv from 'dotenv';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
+
+// نقرأ server/.env بمسار ثابت حتى يعمل مهما كان المجلد الذي شُغّل منه PM2
+export const envFile = path.resolve(__dirname, '../.env');
+const envExists = fs.existsSync(envFile);
+if (envExists) dotenv.config({ path: envFile });
 
 const env = process.env.NODE_ENV || 'development';
 const isProd = env === 'production';
@@ -10,7 +16,13 @@ const isProd = env === 'production';
 let jwtSecret = process.env.JWT_SECRET;
 if (!jwtSecret || jwtSecret === 'change-this-to-a-long-random-string') {
   if (isProd) {
-    throw new Error('JWT_SECRET must be set to a long random value in production (see server/.env.example)');
+    console.error(
+      envExists
+        ? `[config] JWT_SECRET is missing or still the example value in ${envFile}.`
+        : `[config] Settings file not found: ${envFile}`
+    );
+    console.error('[config] Fix: cd to the project folder and run:  bash deploy/setup-env.sh');
+    process.exit(1);
   }
   jwtSecret = 'dev-only-insecure-secret';
   console.warn('[config] JWT_SECRET is not set - using an insecure development secret');
@@ -19,7 +31,10 @@ if (!jwtSecret || jwtSecret === 'change-this-to-a-long-random-string') {
 export const config = {
   env,
   isProd,
-  port: Number(process.env.PORT) || 5000,
+  // منفذ خاص بالبراء حتى لا يتعارض مع مشاريع أخرى على نفس السيرفر
+  port: Number(process.env.PORT) || 5055,
+  // 127.0.0.1 = لا يمكن الوصول للتطبيق إلا عبر Nginx (أكثر أماناً)
+  host: process.env.HOST || '127.0.0.1',
   mongoUri: process.env.MONGO_URI || 'mongodb://127.0.0.1:27017/albaraa',
   jwtSecret,
   jwtExpiresIn: '7d',

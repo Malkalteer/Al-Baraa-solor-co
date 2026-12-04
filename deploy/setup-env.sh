@@ -110,11 +110,21 @@ fi
 # ---------- 5) كتابة server/.env ----------
 say "5) كتابة $ENV_FILE"
 JWT_SECRET="$(openssl rand -hex 48)"
+# منفذ خاص بالبراء: نحتفظ بالمنفذ الحالي إن وُجد، وإلا نختار أول منفذ فارغ من 5055
+OLD_PORT=$(grep -hs '^PORT=' "$ENV_FILE.bak."* 2>/dev/null | tail -1 | cut -d= -f2 || true)
+port_busy() { ss -ltnH "( sport = :$1 )" 2>/dev/null | grep -q .; }
+if [ -n "${PORT:-}" ]; then APP_PORT="$PORT"
+elif [ -n "$OLD_PORT" ] && [ "$OLD_PORT" != 5000 ]; then APP_PORT="$OLD_PORT"
+else
+  APP_PORT=5055
+  while port_busy "$APP_PORT"; do APP_PORT=$((APP_PORT + 1)); done
+fi
+echo "منفذ التطبيق: $APP_PORT"
 umask 077
 cat > "$ENV_FILE" <<ENV
 # أُنشئ بواسطة deploy/setup-env.sh بتاريخ $(date '+%Y-%m-%d %H:%M')
 # ⚠ هذا الملف يحتوي كلمات مرور: لا ترفعه إلى GitHub ولا تشاركه
-PORT=5000
+PORT=$APP_PORT
 NODE_ENV=production
 
 # قاعدة البيانات الخاصة بالبراء (على نفس السيرفر)
@@ -140,12 +150,14 @@ chmod 600 "$ENV_FILE"
 say "✅ تم الإعداد بنجاح"
 cat <<DONE
   قاعدة البيانات : $DB_NAME  (المستخدم: $DB_USER)
+  منفذ التطبيق   : $APP_PORT (داخلي، يمر عبر Nginx)
   مجلد البيانات  : $DATA_DIR
   ملف الإعدادات  : $ENV_FILE  (صلاحية 600)
 
 الخطوة التالية:
   npm run build
-  pm2 start deploy/ecosystem.config.cjs   (أو: pm2 restart albaraa)
+  pm2 start deploy/ecosystem.config.cjs   (أو: pm2 restart albaraa --update-env)
+  bash deploy/setup-domain.sh albaraa.your-domain.com   (ربط الدومين + HTTPS)
   ثم ادخل إلى /admin بالبريد: $ADMIN_EMAIL
 DONE
 
