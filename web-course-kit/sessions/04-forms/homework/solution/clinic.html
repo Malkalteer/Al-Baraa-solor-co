@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>حجز موعد</title>
+</head>
+<body>
+  <h1>عيادة الشفاء — حجز موعد</h1>
+  <form action="#" method="get">
+    <fieldset>
+      <legend>بيانات المريض</legend>
+      <p><label for="name">الاسم</label>
+        <input type="text" id="name" name="name" required></p>
+      <p><label for="age">العمر</label>
+        <input type="number" id="age" name="age" min="1" max="120" required></p>
+      <p><label for="phone">الهاتف</label>
+        <input type="tel" id="phone" name="phone" pattern="09[0-9]{8}" placeholder="09xxxxxxxx" required></p>
+    </fieldset>
+
+    <fieldset>
+      <legend>الموعد</legend>
+      <p><label for="date">التاريخ</label>
+        <input type="date" id="date" name="date" required></p>
+      <p><label for="time">الوقت</label>
+        <input type="time" id="time" name="time" min="09:00" max="17:00" required></p>
+      <p><label for="doctor">الطبيب</label>
+        <select id="doctor" name="doctor" required>
+          <option value="">-- اختر الطبيب --</option>
+          <optgroup label="باطنية">
+            <option value="d1">د. سامر يوسف</option>
+            <option value="d2">د. هبة نجار</option>
+          </optgroup>
+          <optgroup label="أطفال">
+            <option value="d3">د. ريم الأحمد</option>
+          </optgroup>
+          <optgroup label="أسنان">
+            <option value="d4">د. خالد عيسى</option>
+          </optgroup>
+        </select></p>
+      <p>نوع الزيارة:
+        <input type="radio" id="v1" name="visit" value="first" required><label for="v1">أول مرة</label>
+        <input type="radio" id="v2" name="visit" value="follow"><label for="v2">مراجعة</label></p>
+      <p>
+        <input type="checkbox" id="sms" name="remind" value="sms"><label for="sms">تذكير برسالة</label>
+        <input type="checkbox" id="mail" name="remind" value="email"><label for="mail">تذكير بالبريد</label>
+      </p>
+    </fieldset>
+
+    <p><label for="symptoms">وصف الأعراض</label><br>
+      <textarea id="symptoms" name="symptoms" rows="4" cols="40" maxlength="300"></textarea></p>
+
+    <button type="submit">احجز</button>
+    <button type="reset">مسح</button>
+  </form>
+</body>
+</html>

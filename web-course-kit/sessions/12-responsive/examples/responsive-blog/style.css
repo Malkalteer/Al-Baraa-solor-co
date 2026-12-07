@@ -1,0 +1,66 @@
+/* ===== المتغيرات ===== */
+:root {
+  --primary: #2965F1;
+  --text: #1A1C33;
+  --muted: #64748B;
+  --bg: #F8FAFC;
+  --card: #FFFFFF;
+  --radius: 12px;
+  --space: 1rem;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; font-family: "Cairo", Tahoma, sans-serif; color: var(--text); background: var(--bg); line-height: 1.7; }
+img { max-width: 100%; height: auto; display: block; }
+a { color: inherit; text-decoration: none; }
+h1 { font-size: clamp(1.6rem, 4vw, 2.5rem); }
+
+/* ===== الجوال أولًا: عمود واحد ===== */
+.page {
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-areas:
+    "header"
+    "main"
+    "sidebar"
+    "footer";
+  gap: var(--space);
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--space);
+}
+.site-header { grid-area: header; display: flex; flex-direction: column; gap: .5rem; }
+.content     { grid-area: main; }
+.sidebar     { grid-area: sidebar; display: grid; gap: var(--space); }
+.site-footer { grid-area: footer; text-align: center; color: var(--muted); }
+
+.logo { font-size: 1.5rem; font-weight: 700; color: var(--primary); }
+.site-header nav { display: flex; gap: 1rem; }
+
+.posts { display: grid; grid-template-columns: 1fr; gap: var(--space); }
+.post, .sidebar section { background: var(--card); border-radius: var(--radius); padding: var(--space); box-shadow: 0 2px 8px rgba(0,0,0,.05); }
+.post img { border-radius: calc(var(--radius) - 4px); aspect-ratio: 16 / 9; object-fit: cover; width: 100%; }
+.post h2 { font-size: 1.15rem; margin: .4rem 0; }
+.post time { font-size: .85rem; color: var(--muted); }
+.tag { display: inline-block; margin-top: .6rem; padding: 0 .6rem; border-radius: 999px; background: #EEF2FF; color: var(--primary); font-size: .8rem; }
+
+/* ===== تابلت ===== */
+@media (min-width: 768px) {
+  .site-header { flex-direction: row; justify-content: space-between; align-items: center; }
+  .posts { grid-template-columns: repeat(2, 1fr); }
+  .post.featured { grid-column: 1 / -1; }
+}
+
+/* ===== كمبيوتر: الجانبي بجانب المحتوى ===== */
+@media (min-width: 1024px) {
+  .page {
+    grid-template-columns: 1fr 280px;
+    grid-template-areas:
+      "header  header"
+      "main    sidebar"
+      "footer  footer";
+  }
+  .posts { grid-template-columns: repeat(3, 1fr); }
+  .post.featured { grid-column: span 2; grid-row: span 2; }
+  .sidebar { align-self: start; position: sticky; top: var(--space); }
+}

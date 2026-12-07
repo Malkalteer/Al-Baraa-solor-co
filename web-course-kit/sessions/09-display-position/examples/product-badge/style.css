@@ -1,0 +1,78 @@
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; font-family: "Cairo", Tahoma, sans-serif; background: #F8FAFC; }
+
+/* ===== شريط علوي لاصق ===== */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: white;
+  padding: 1rem 2rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+.logo {
+  display: inline-block;
+  font-weight: 700;
+  font-size: 1.4rem;
+  color: #2965F1;
+  text-decoration: none;
+  margin-left: 2rem;
+}
+.topbar nav a {
+  display: inline-block;
+  padding: 0.3rem 0.8rem;
+  color: #1E293B;
+  text-decoration: none;
+}
+.topbar nav a:hover { color: #2965F1; }
+
+.container { max-width: 1000px; margin: 0 auto; padding: 1rem; }
+
+/* ===== بطاقة المنتج: المرجع للشارة ===== */
+.product {
+  position: relative;
+  display: inline-block;     /* لتظهر البطاقات بجانب بعضها */
+  vertical-align: top;
+  width: 280px;
+  margin: 0 0 1.5rem 1rem;
+  background: white;
+  border-radius: 14px;
+  overflow: hidden;          /* لقص زوايا الصورة */
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+  transition: box-shadow 0.3s;
+}
+.product:hover { box-shadow: 0 14px 30px rgba(0, 0, 0, 0.15); }
+.product img { width: 100%; height: 200px; object-fit: cover; display: block; }
+.product h2, .product p { margin: 0.5rem 1rem; }
+
+.badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: crimson;
+  color: white;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.long { height: 1500px; }
+
+/* ===== زر عائم ثابت ===== */
+.whatsapp-btn {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  z-index: 100;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: #25D366;
+  color: white;
+  font-size: 1.8rem;
+  text-align: center;
+  line-height: 60px;
+  text-decoration: none;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+}

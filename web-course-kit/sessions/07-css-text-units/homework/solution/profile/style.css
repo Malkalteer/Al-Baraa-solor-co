@@ -1,0 +1,45 @@
+/* ===== المتغيرات اللونية (نكتبها يدويًا الآن، وسنحوّلها لمتغيرات في الجلسة 12) ===== */
+/* الأساسي: #7C3AED   النص: #1F2937   الخلفية: #FAFAFF */
+
+html { font-size: 16px; }
+
+body {
+  font-family: "Tajawal", Tahoma, sans-serif;
+  font-size: 1.1rem;
+  line-height: 1.8;
+  color: #1F2937;
+  background: #FAFAFF;
+}
+
+h1, h2, h3 {
+  font-family: "Cairo", Tahoma, sans-serif;
+  color: #7C3AED;
+  line-height: 1.4;
+}
+h1 { font-size: 2.5rem; }
+h2 { font-size: 1.8rem; }
+h3 { font-size: 1.3rem; }
+
+/* ===== التنقل ===== */
+nav ul {
+  list-style: none;
+  padding: 0;
+}
+nav li {
+  display: inline;      /* مؤقتًا، سنستخدم Flexbox لاحقًا */
+  margin-left: 1rem;
+}
+nav a {
+  color: #1F2937;
+  text-decoration: none;
+  font-weight: 700;
+}
+nav a:hover,
+nav a:focus {
+  color: #7C3AED;
+}
+
+/* ===== روابط التذييل ===== */
+footer a {
+  color: #7C3AED;
+}

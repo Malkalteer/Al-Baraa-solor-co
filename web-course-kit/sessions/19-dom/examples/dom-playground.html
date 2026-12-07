@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ملعب DOM</title>
+  <style>
+    body { font-family: Tahoma, sans-serif; padding: 2rem; }
+    .active { background: #FEF08A; }
+    .dark { background: #1A1C33; color: white; }
+  </style>
+</head>
+<body>
+  <h1 id="title">ملعب DOM</h1>
+  <p class="intro">جرّب الأوامر التالية في Console واحدًا تلو الآخر:</p>
+  <ul id="list">
+    <li>عنصر 1</li>
+    <li>عنصر 2</li>
+    <li>عنصر 3</li>
+  </ul>
+  <img id="pic" src="https://picsum.photos/seed/a/300/200" alt="صورة">
+  <pre dir="ltr">
+document.querySelector("#title").textContent = "عنوان جديد"
+document.querySelector(".intro").innerHTML = "نص <strong>غامق</strong>"
+document.querySelectorAll("li").forEach(li => li.classList.add("active"))
+document.querySelector("#pic").src = "https://picsum.photos/seed/b/300/200"
+const li = document.createElement("li"); li.textContent = "عنصر جديد"; document.querySelector("#list").append(li)
+document.querySelector("li").remove()
+document.body.classList.toggle("dark")
+  </pre>
+</body>
+</html>

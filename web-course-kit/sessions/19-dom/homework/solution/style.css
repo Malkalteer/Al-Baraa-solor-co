@@ -1,0 +1,15 @@
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; font-family: "Cairo", Tahoma, sans-serif; background: #FAF7F2; color: #2B2118; }
+header { padding: 1rem 2rem; background: #6F4E37; color: white; }
+header h1 { margin: 0; }
+.stats { display: flex; gap: 1rem; padding: 1rem 2rem; flex-wrap: wrap; }
+.stats div { background: white; padding: .6rem 1.2rem; border-radius: 10px; }
+.layout { display: grid; grid-template-columns: 1fr; gap: 1.5rem; padding: 0 2rem 2rem; }
+@media (min-width: 900px) { .layout { grid-template-columns: 1fr 240px; } }
+.books { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1rem; }
+.book { position: relative; background: white; padding: 1rem; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,.06); }
+.book h3 { margin: 0 0 .3rem; }
+.book p { margin: 0; color: #6B7280; font-size: .9rem; }
+.book.borrowed { background: #F3F4F6; }
+.badge { position: absolute; top: .6rem; left: .6rem; background: crimson; color: white; font-size: .75rem; padding: 0 .6rem; border-radius: 999px; }
+aside { background: white; border-radius: 12px; padding: 1rem; align-self: start; }

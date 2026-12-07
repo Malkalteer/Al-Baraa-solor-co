@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ملعب Flexbox</title>
+  <style>
+    body { font-family: Tahoma, sans-serif; padding: 20px; }
+    .controls { display: flex; flex-wrap: wrap; gap: 1rem; margin-bottom: 1rem; }
+    label { display: flex; flex-direction: column; font-size: .9rem; }
+    #box { display: flex; gap: 10px; min-height: 260px; padding: 10px; background: #DBEAFE; border-radius: 12px; }
+    .item { background: #2965F1; color: #fff; padding: 20px; border-radius: 8px; font-size: 1.4rem; }
+    .item:nth-child(2) { padding: 40px 20px; }
+    pre { background: #1E1E2E; color: #E6E8F2; padding: 1rem; border-radius: 8px; direction: ltr; text-align: left; }
+  </style>
+</head>
+<body>
+  <h1>ملعب Flexbox</h1>
+  <div class="controls">
+    <label>flex-direction <select data-prop="flexDirection"><option>row</option><option>column</option><option>row-reverse</option></select></label>
+    <label>justify-content <select data-prop="justifyContent"><option>flex-start</option><option>center</option><option>flex-end</option><option>space-between</option><option>space-around</option><option>space-evenly</option></select></label>
+    <label>align-items <select data-prop="alignItems"><option>stretch</option><option>flex-start</option><option>center</option><option>flex-end</option></select></label>
+    <label>flex-wrap <select data-prop="flexWrap"><option>nowrap</option><option>wrap</option></select></label>
+  </div>
+  <div id="box">
+    <div class="item">1</div><div class="item">2</div><div class="item">3</div><div class="item">4</div>
+  </div>
+  <pre id="code"></pre>
+  <script>
+    // سنفهم هذا الكود في وحدة JavaScript — الآن استخدم الملعب فقط
+    const box = document.getElementById("box");
+    const code = document.getElementById("code");
+    const selects = document.querySelectorAll("select");
+    function update() {
+      let css = ".container {\n  display: flex;\n";
+      selects.forEach(s => {
+        box.style[s.dataset.prop] = s.value;
+        css += `  ${s.parentElement.firstChild.textContent.trim()}: ${s.value};\n`;
+      });
+      code.textContent = css + "}";
+    }
+    selects.forEach(s => s.addEventListener("change", update));
+    update();
+  </script>
+</body>
+</html>

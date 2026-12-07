@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ملعب position</title>
+  <style>
+    body { font-family: Tahoma, sans-serif; padding: 20px; }
+    .parent { position: relative; height: 220px; background: #E0E7FF; margin-bottom: 30px; padding: 10px; }
+    .box { width: 120px; padding: 10px; color: white; background: #2965F1; }
+    .static   { position: static;   top: 30px; }              /* top لا تأثير لها */
+    .relative { position: relative; top: 30px; right: 30px; } /* يُزاح ويبقى مكانه محجوزًا */
+    .absolute { position: absolute; bottom: 10px; left: 10px; background: #E44D26; }
+    .fixed    { position: fixed;    bottom: 10px; right: 10px; background: #12A37A; }
+    .sticky   { position: sticky;   top: 0; background: #1A1C33; z-index: 5; }
+  </style>
+</head>
+<body>
+  <div class="box sticky">sticky: يلتصق بالأعلى</div>
+  <h2>static و relative</h2>
+  <div class="parent">
+    <div class="box static">static</div>
+    <div class="box relative">relative</div>
+    <p>هذا النص بعد العنصر النسبي — لاحظ أن مكانه الأصلي ما زال محجوزًا.</p>
+  </div>
+  <h2>absolute داخل أب relative</h2>
+  <div class="parent">
+    <div class="box absolute">absolute: الزاوية السفلية اليسرى للأب</div>
+  </div>
+  <div class="box fixed">fixed: ثابت في الشاشة</div>
+  <div style="height: 1500px"></div>
+</body>
+</html>

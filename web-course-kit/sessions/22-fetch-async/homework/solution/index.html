@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>دول العالم</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1>🌍 دول العالم</h1>
+    <button id="theme-btn">🌙</button>
+  </header>
+  <main class="container">
+    <div class="toolbar">
+      <input id="search" type="search" placeholder="Search country..." dir="ltr">
+      <select id="region">
+        <option value="">كل القارات</option>
+        <option value="Africa">أفريقيا</option>
+        <option value="Americas">الأمريكتان</option>
+        <option value="Asia">آسيا</option>
+        <option value="Europe">أوروبا</option>
+        <option value="Oceania">أوقيانوسيا</option>
+      </select>
+      <label><input id="only-fav" type="checkbox"> المفضلة فقط</label>
+    </div>
+    <p id="status"></p>
+    <div id="grid" class="grid"></div>
+  </main>
+</body>
+</html>

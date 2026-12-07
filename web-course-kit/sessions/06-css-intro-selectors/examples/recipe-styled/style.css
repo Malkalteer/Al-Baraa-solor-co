@@ -1,0 +1,40 @@
+/* ===== الصفحة ===== */
+body {
+  background-color: #FFF7ED;
+  color: #3F3F46;
+  line-height: 1.8;
+}
+
+/* ===== العناوين (تجميع) ===== */
+h1, h2 {
+  color: #C2410C;
+}
+
+h1 {
+  text-align: center;
+}
+
+/* ===== الروابط داخل الفقرات (سلالة) ===== */
+p a {
+  color: #15803D;
+}
+
+/* ===== المكونات (معرّف) ===== */
+#ingredients-list {
+  background-color: #DCFCE7;
+  padding: 16px 32px;
+}
+
+/* ===== خطوة مهمة (صنف) ===== */
+.highlight {
+  background-color: #FEF08A;
+  font-weight: bold;
+}
+
+/* ===== تجربة التعارض: افحص الفائز في DevTools ===== */
+li {
+  color: navy;
+}
+#ingredients-list li {
+  color: darkgreen; /* هذه تفوز: المعرّف أقوى من اسم العنصر */
+}

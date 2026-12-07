@@ -1,0 +1,53 @@
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 2rem 1rem;
+  font-family: "Cairo", Tahoma, sans-serif;
+  background: #F8FAFC;
+  color: #0F172A;
+}
+
+.title { text-align: center; margin-bottom: 2rem; }
+
+.plan {
+  max-width: 320px;
+  margin: 0 auto 1.5rem;
+  padding: 2rem 1.5rem;
+  background: white;
+  border: 1px solid #E2E8F0;
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+  text-align: center;
+}
+
+.featured {
+  border: 3px solid #2965F1;
+  box-shadow: 0 12px 28px rgba(41, 101, 241, 0.2);
+}
+
+.badge {
+  display: inline-block;
+  padding: 0.2rem 0.9rem;
+  border-radius: 999px;
+  background: #2965F1;
+  color: white;
+  font-size: 0.85rem;
+}
+
+.price { font-size: 2.5rem; font-weight: 700; margin: 0.5rem 0; }
+.price small { font-size: 1rem; color: #64748B; font-weight: 400; }
+
+.plan ul { list-style: none; padding: 0; margin: 1.5rem 0; }
+.plan li { padding: 0.5rem 0; border-bottom: 1px solid #F1F5F9; }
+
+.btn {
+  display: inline-block;
+  padding: 0.7rem 2rem;
+  border-radius: 10px;
+  background: #0F172A;
+  color: white;
+  text-decoration: none;
+  font-weight: 700;
+}
+.featured .btn { background: #2965F1; }

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>وحدات القياس</title>
+  <style>
+    body { font-family: Tahoma, sans-serif; }
+    .box { background: #DBEAFE; margin: 8px 0; padding: 8px; }
+    .px  { font-size: 20px; }
+    .rem { font-size: 1.25rem; }  /* 20px إذا كان html = 16px */
+    .em  { font-size: 1.25em; }   /* نسبة لخط الأب: تتضاعف عند التداخل! */
+    .half { width: 50%; background: #FDE68A; }
+    .vw  { width: 50vw; background: #BBF7D0; }
+  </style>
+</head>
+<body>
+  <h1>الفرق بين px و rem و em</h1>
+  <p>جرّب تغيير حجم الخط من إعدادات المتصفح: نص rem يكبر ونص px يبقى ثابتًا.</p>
+
+  <div class="box px">20px ثابت</div>
+  <div class="box rem">1.25rem نسبة للجذر</div>
+
+  <h2>مشكلة تضاعف em</h2>
+  <div class="em">مستوى 1
+    <div class="em">مستوى 2
+      <div class="em">مستوى 3 — لاحظ كيف يكبر الخط!</div>
+    </div>
+  </div>
+
+  <h2>% و vw</h2>
+  <div class="box half">50% من عرض الأب</div>
+  <div class="box vw">50vw نصف عرض الشاشة</div>
+</body>
+</html>

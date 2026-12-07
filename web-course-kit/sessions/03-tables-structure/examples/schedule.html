@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>برنامجي الأسبوعي</title>
+</head>
+<body>
+  <table border="1">
+    <caption>برنامجي الأسبوعي</caption>
+    <thead>
+      <tr>
+        <th>اليوم</th>
+        <th>الفترة الأولى</th>
+        <th>الفترة الثانية</th>
+        <th>الفترة الثالثة</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th>السبت</th>
+        <td>رياضيات</td>
+        <td rowspan="2">برمجة ويب</td>
+        <td>إنكليزي</td>
+      </tr>
+      <tr>
+        <th>الأحد</th>
+        <td>فيزياء</td>
+        <!-- خلية الفترة الثانية محذوفة لأن rowspan من الصف السابق يغطيها -->
+        <td>رياضة</td>
+      </tr>
+      <tr>
+        <th>الاثنين</th>
+        <td>عربي</td>
+        <td>كيمياء</td>
+        <td>رسم</td>
+      </tr>
+      <tr>
+        <th>الثلاثاء</th>
+        <td>رياضيات</td>
+        <td>إنكليزي</td>
+        <td>مكتبة</td>
+      </tr>
+      <tr>
+        <th>الأربعاء</th>
+        <td colspan="3">عطلة 🎉</td>
+      </tr>
+    </tbody>
+    <tfoot>
+      <tr>
+        <td colspan="4">ملاحظة: الدوام يبدأ الساعة 8:00 صباحًا</td>
+      </tr>
+    </tfoot>
+  </table>
+</body>
+</html>

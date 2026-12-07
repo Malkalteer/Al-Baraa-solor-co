@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>الوسائط في HTML</title>
+</head>
+<body>
+  <h1>الفيديو والصوت والتضمين</h1>
+
+  <h2>فيديو من ملف</h2>
+  <video controls width="480" poster="https://picsum.photos/seed/poster/480/270">
+    <source src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4" type="video/mp4">
+    متصفحك لا يدعم تشغيل الفيديو.
+  </video>
+
+  <h2>صوت</h2>
+  <audio controls src="https://interactive-examples.mdn.mozilla.net/media/cc0-audio/t-rex-roar.mp3"></audio>
+
+  <h2>فيديو يوتيوب (مشاركة ← تضمين)</h2>
+  <iframe width="480" height="270" src="https://www.youtube.com/embed/VIDEO_ID" title="فيديو تعليمي" allowfullscreen></iframe>
+
+  <h2>خريطة (Google Maps ← مشاركة ← تضمين خريطة)</h2>
+  <iframe src="https://www.openstreetmap.org/export/embed.html?bbox=36.27%2C33.49%2C36.32%2C33.53&layer=mapnik"
+          width="480" height="300" loading="lazy" title="خريطة دمشق"></iframe>
+</body>
+</html>

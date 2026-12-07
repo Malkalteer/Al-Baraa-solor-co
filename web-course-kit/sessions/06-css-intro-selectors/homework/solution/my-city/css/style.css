@@ -1,0 +1,46 @@
+/* =========================================
+   ملف التنسيق المشترك لموقع «مدينتي»
+   الألوان: #264653  #2A9D8F  #E9C46A  #F4A261
+   ========================================= */
+
+/* ----- عام ----- */
+body {
+  background-color: #FDFCF7;
+  color: #264653;
+  line-height: 1.8;
+}
+
+h1, h2 {
+  color: #2A9D8F;
+}
+
+/* ----- قائمة التنقل ----- */
+nav {
+  background-color: #264653;
+  padding: 8px;
+}
+nav a {
+  color: #E9C46A;
+  font-weight: bold;
+}
+
+/* ----- أصناف مشتركة بين الصفحات ----- */
+.page-title {
+  background-image: url("https://picsum.photos/seed/aleppo/1200/300");
+  background-size: cover;
+  background-position: center;
+  color: white;
+  padding: 60px 20px;
+  text-align: center;
+}
+
+.lead {
+  font-size: 20px;
+  color: #F4A261;
+}
+
+/* ----- المعرض ----- */
+figcaption {
+  color: #2A9D8F;
+  font-weight: bold;
+}

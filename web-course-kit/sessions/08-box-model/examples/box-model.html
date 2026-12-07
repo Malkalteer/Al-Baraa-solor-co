@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>نموذج الصندوق</title>
+  <style>
+    body { font-family: Tahoma, sans-serif; background: #FEF3C7; } /* لون الهامش */
+    .box {
+      width: 300px;
+      padding: 30px;                 /* يأخذ لون الخلفية */
+      border: 10px solid #2965F1;
+      margin: 40px;                  /* شفاف: يظهر لون body */
+      background: #BBF7D0;
+    }
+    .content { background: #FFFFFF; } /* المحتوى */
+    .border-box { box-sizing: border-box; }
+  </style>
+</head>
+<body>
+  <p>افحص الصندوقين في DevTools ← Computed وقارن العرض الحقيقي.</p>
+  <div class="box"><div class="content">content-box: العرض الحقيقي 380px</div></div>
+  <div class="box border-box"><div class="content">border-box: العرض الحقيقي 300px</div></div>
+</body>
+</html>

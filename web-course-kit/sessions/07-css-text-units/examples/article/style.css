@@ -1,0 +1,49 @@
+/* الحجم الأساسي: 1rem = 18px */
+html {
+  font-size: 18px;
+}
+
+body {
+  font-family: "Tajawal", Tahoma, sans-serif;
+  line-height: 1.8;
+  color: #1F2937;
+  background: #FAFAF9;
+}
+
+article {
+  max-width: 70ch;          /* عرض مريح للقراءة */
+  margin: 0 auto;
+  padding: 2rem 1rem;
+}
+
+h1, h2, h3 {
+  font-family: "Cairo", Tahoma, sans-serif;
+  line-height: 1.4;
+  color: #111827;
+}
+h1 { font-size: 2.4rem; }
+h2 { font-size: 1.6rem; }
+h3 { font-size: 1.3rem; }
+
+.meta {
+  font-size: 0.85rem;
+  color: #6B7280;
+}
+
+a {
+  color: #2965F1;
+  text-decoration: none;
+  font-weight: 700;
+}
+a:hover {
+  text-decoration: underline;
+}
+
+blockquote {
+  font-style: italic;
+  font-size: 1.2rem;
+  color: #7C3AED;
+  background: #F5F3FF;
+  padding: 1rem 1.5rem;
+  margin: 1.5rem 0;
+}

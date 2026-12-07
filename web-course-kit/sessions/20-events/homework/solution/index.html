@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>مكتبتي التفاعلية</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <script src="books-data.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1>📚 مكتبتي</h1>
+    <button id="theme-btn">🌙</button>
+  </header>
+  <div class="toolbar">
+    <input id="search" type="search" placeholder="ابحث عن كتاب...">
+    <select id="author-filter"><option value="">كل المؤلفين</option></select>
+  </div>
+  <div class="stats">
+    الكل: <strong id="s-total"></strong> · المتاح: <strong id="s-available"></strong> · المستعار: <strong id="s-borrowed"></strong>
+  </div>
+  <main id="books" class="books"></main>
+</body>
+</html>

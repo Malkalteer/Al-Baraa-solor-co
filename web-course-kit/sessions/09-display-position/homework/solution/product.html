@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>صفحة منتج</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; font-family: Tahoma, sans-serif; color: #1E293B; }
+    header { position: sticky; top: 0; z-index: 10; background: #fff; padding: 1rem 2rem; box-shadow: 0 2px 8px rgba(0,0,0,.08); }
+    header a { display: inline-block; margin-left: 1rem; color: #1E293B; text-decoration: none; }
+    header a:hover, header a:focus { color: #2965F1; }
+    main { max-width: 900px; margin: 0 auto; padding: 1rem; }
+
+    .hero-img { position: relative; }
+    .hero-img img { width: 100%; height: 380px; object-fit: cover; border-radius: 16px; display: block; }
+    .badge { position: absolute; top: 16px; right: 16px; background: #12A37A; color: #fff; padding: .3rem 1rem; border-radius: 999px; }
+
+    table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; }
+    th, td { padding: .7rem; text-align: right; }
+    tr:nth-child(even) { background: #F1F5F9; }
+
+    .comments { height: 200px; overflow: auto; border: 1px solid #E2E8F0; border-radius: 10px; padding: 1rem; }
+    input, textarea { border: 2px solid #CBD5E1; border-radius: 8px; padding: .5rem; }
+    input:focus, textarea:focus { border-color: #2965F1; outline: none; }
+
+    .contact-btn { position: fixed; bottom: 20px; left: 20px; background: #2965F1; color: #fff; padding: .8rem 1.4rem; border-radius: 999px; text-decoration: none; z-index: 50; }
+    .contact-btn:hover { background: #1E4FC2; }
+
+    /* تحدٍّ إضافي: نافذة منبثقة بـ :target */
+    .modal { display: none; position: fixed; inset: 0; background: rgba(15,23,42,.6); z-index: 100; }
+    .modal:target { display: block; }
+    .modal-box { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: #fff; padding: 2rem; border-radius: 16px; width: min(90%, 400px); }
+  </style>
+</head>
+<body>
+  <header>
+    <strong>متجري</strong>
+    <a href="#">الرئيسية</a><a href="#">المنتجات</a><a href="#offer">العرض</a>
+  </header>
+  <main>
+    <div class="hero-img">
+      <img src="https://picsum.photos/seed/phone/900/500" alt="هاتف ذكي بلون أزرق">
+      <span class="badge">جديد</span>
+    </div>
+    <h1>هاتف ذكي X20</h1>
+    <a href="#offer">اعرض العرض الخاص</a>
+
+    <table>
+      <tr><th>الشاشة</th><td>6.5 بوصة</td></tr>
+      <tr><th>الذاكرة</th><td>256GB</td></tr>
+      <tr><th>البطارية</th><td>5000mAh</td></tr>
+      <tr><th>الكاميرا</th><td>50MP</td></tr>
+      <tr><th>اللون</th><td>أزرق / أسود</td></tr>
+    </table>
+
+    <h2>آراء العملاء</h2>
+    <div class="comments">
+      <p><strong>سامر:</strong> بطارية ممتازة.</p>
+      <p><strong>هبة:</strong> الكاميرا رائعة في الإضاءة المنخفضة.</p>
+      <p><strong>علي:</strong> سعر مناسب لمواصفاته.</p>
+      <p><strong>رنا:</strong> وصل بسرعة والتغليف ممتاز.</p>
+      <p><strong>خالد:</strong> أنصح به.</p>
+    </div>
+    <p><input placeholder="اكتب تعليقك"></p>
+    <div style="height: 600px"></div>
+  </main>
+
+  <a class="contact-btn" href="#">اتصل بنا</a>
+
+  <div class="modal" id="offer">
+    <div class="modal-box">
+      <h2>عرض خاص 🎁</h2>
+      <p>خصم 10% عند الشراء هذا الأسبوع.</p>
+      <a href="#">إغلاق</a>
+    </div>
+  </div>
+</body>
+</html>

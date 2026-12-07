@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>التسجيل في الدورة</title>
+</head>
+<body>
+  <h1>استمارة التسجيل في دورة الويب</h1>
+
+  <form action="#" method="get">
+    <fieldset>
+      <legend>البيانات الشخصية</legend>
+
+      <label for="name">الاسم الكامل</label><br>
+      <input type="text" id="name" name="name" required minlength="3"><br><br>
+
+      <label for="email">البريد الإلكتروني</label><br>
+      <input type="email" id="email" name="email" placeholder="name@mail.com" required><br><br>
+
+      <label for="phone">رقم الهاتف</label><br>
+      <input type="tel" id="phone" name="phone" pattern="09[0-9]{8}" placeholder="09xxxxxxxx"><br><br>
+
+      <label for="birth">تاريخ الميلاد</label><br>
+      <input type="date" id="birth" name="birth">
+    </fieldset>
+
+    <fieldset>
+      <legend>المستوى الحالي</legend>
+      <input type="radio" id="lvl1" name="level" value="beginner" required>
+      <label for="lvl1">مبتدئ</label>
+      <input type="radio" id="lvl2" name="level" value="intermediate">
+      <label for="lvl2">متوسط</label>
+      <input type="radio" id="lvl3" name="level" value="advanced">
+      <label for="lvl3">متقدم</label>
+    </fieldset>
+
+    <fieldset>
+      <legend>المواضيع التي تهمك</legend>
+      <input type="checkbox" id="t1" name="topics" value="html">
+      <label for="t1">HTML</label>
+      <input type="checkbox" id="t2" name="topics" value="css">
+      <label for="t2">CSS</label>
+      <input type="checkbox" id="t3" name="topics" value="js">
+      <label for="t3">JavaScript</label>
+    </fieldset>
+
+    <p>
+      <label for="city">المدينة</label><br>
+      <select id="city" name="city" required>
+        <option value="">-- اختر مدينتك --</option>
+        <option value="damascus">دمشق</option>
+        <option value="aleppo">حلب</option>
+        <option value="homs">حمص</option>
+        <option value="latakia">اللاذقية</option>
+        <option value="other">أخرى</option>
+      </select>
+    </p>
+
+    <p>
+      <label for="why">لماذا تريد الانضمام؟</label><br>
+      <textarea id="why" name="why" rows="4" cols="40" maxlength="300"></textarea>
+    </p>
+
+    <button type="submit">تسجيل</button>
+    <button type="reset">مسح</button>
+  </form>
+</body>
+</html>

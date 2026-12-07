@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تشريح الوسم</title>
+</head>
+<body>
+  <!-- عنصر كامل: وسم فتح + محتوى + وسم إغلاق -->
+  <p>هذه فقرة</p>
+
+  <!-- وسم مع خاصية (attribute) وقيمتها -->
+  <a href="https://developer.mozilla.org">مرجع MDN</a>
+
+  <!-- وسوم فارغة: لا تحتاج إغلاقًا -->
+  <p>السطر الأول<br>السطر الثاني</p>
+  <hr>
+
+  <!-- تداخل صحيح: يُغلق الداخلي أولًا -->
+  <p>نص <strong>مهم</strong> هنا</p>
+
+  <!-- تداخل خاطئ (لا تكتبه هكذا!) — المتصفح يحاول إصلاحه بطريقته:
+  <p>نص <strong>مهم</p></strong>
+  -->
+</body>
+</html>

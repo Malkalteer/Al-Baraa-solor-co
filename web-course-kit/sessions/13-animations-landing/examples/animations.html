@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>معرض الحركة</title>
+  <style>
+    body { font-family: Tahoma, sans-serif; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; padding: 2rem; }
+    .demo { height: 160px; display: flex; flex-direction: column; justify-content: center; align-items: center; background: #F1F3F9; border-radius: 16px; }
+    .box { width: 70px; height: 70px; background: #2965F1; border-radius: 12px; }
+    .t1 .box { transition: transform .4s ease; }      .t1:hover .box { transform: rotate(45deg) scale(1.2); }
+    .t2 .box { transition: background .5s; }           .t2:hover .box { background: #E44D26; }
+    .t3 .box { transition: transform .3s; }            .t3:hover .box { transform: translateX(-40px); }
+    .a1 .box { animation: pulse 1.5s ease-in-out infinite; }
+    .a2 .box { animation: spin 2s linear infinite; }
+    .a3 .box { animation: bounce 1s ease-in-out infinite alternate; }
+    @keyframes pulse  { 50% { transform: scale(1.25); opacity: .6; } }
+    @keyframes spin   { to { transform: rotate(360deg); } }
+    @keyframes bounce { from { transform: translateY(20px); } to { transform: translateY(-20px); } }
+    small { margin-top: 1rem; color: #4A4E6B; }
+  </style>
+</head>
+<body>
+  <div class="demo t1"><div class="box"></div><small>transition: تدوير وتكبير (مرّر الفأرة)</small></div>
+  <div class="demo t2"><div class="box"></div><small>transition: تغيير لون</small></div>
+  <div class="demo t3"><div class="box"></div><small>transition: إزاحة</small></div>
+  <div class="demo a1"><div class="box"></div><small>animation: نبض</small></div>
+  <div class="demo a2"><div class="box"></div><small>animation: دوران</small></div>
+  <div class="demo a3"><div class="box"></div><small>animation: ارتداد</small></div>
+</body>
+</html>
